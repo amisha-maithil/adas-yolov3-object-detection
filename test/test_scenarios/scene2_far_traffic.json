@@ -1,0 +1,24 @@
+{
+  "image": "data/sample_images/scene2_far_traffic.jpg",
+  "objects": [
+    {
+      "class": "car",
+      "box": [
+        80,
+        470,
+        110,
+        70
+      ]
+    },
+    {
+      "class": "traffic light",
+      "box": [
+        1100,
+        120,
+        40,
+        90
+      ]
+    }
+  ],
+  "expected_alert": "LOW"
+}

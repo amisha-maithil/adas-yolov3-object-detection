@@ -1,0 +1,24 @@
+{
+  "image": "data/sample_images/scene1_near_pedestrian.jpg",
+  "objects": [
+    {
+      "class": "person",
+      "box": [
+        590,
+        300,
+        130,
+        380
+      ]
+    },
+    {
+      "class": "car",
+      "box": [
+        950,
+        480,
+        220,
+        130
+      ]
+    }
+  ],
+  "expected_alert": "CRITICAL"
+}

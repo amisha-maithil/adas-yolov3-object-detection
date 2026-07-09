@@ -1,0 +1,24 @@
+{
+  "image": "data/sample_images/scene3_adjacent_truck.jpg",
+  "objects": [
+    {
+      "class": "truck",
+      "box": [
+        920,
+        380,
+        300,
+        220
+      ]
+    },
+    {
+      "class": "person",
+      "box": [
+        40,
+        420,
+        70,
+        200
+      ]
+    }
+  ],
+  "expected_alert": "MODERATE"
+}

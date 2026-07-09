@@ -1,0 +1,5 @@
+opencv-python>=4.6.0
+numpy>=1.21.0
+PyYAML>=6.0
+pandas>=1.3.0        # used by tune_thresholds.py / evaluate.py for metrics tables
+matplotlib>=3.4.0    # used by tune_thresholds.py to plot the P/R sweep

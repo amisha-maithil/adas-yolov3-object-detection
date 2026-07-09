@@ -1,0 +1,66 @@
+# ==============================================================================
+# ADAS Perception Configuration
+# YOLOv3 Object Detection Pipeline - Tunable Parameters
+# ==============================================================================
+
+model:
+  cfg_path: "models/yolov3.cfg"
+  weights_path: "models/yolov3.weights"
+  names_path: "config/coco.names"
+  input_width: 416
+  input_height: 416
+  scale: 0.00392            # 1/255
+  swap_rb: true
+  use_cuda: false            # set true if OpenCV built with CUDA backend
+
+# Detection thresholds — tuned empirically against test_scenarios/ (see
+# scripts/tune_thresholds.py and results/threshold_sweep.csv for the sweep
+# that produced these defaults)
+detection:
+  confidence_threshold: 0.45   # per-class objectness*class score cutoff
+  nms_threshold: 0.40          # IoU cutoff for non-max suppression
+  min_box_area_px: 400         # discard implausibly small boxes (noise)
+
+# Classes relevant to ADAS road-object perception. Everything else detected
+# by the COCO-trained network is dropped downstream of NMS.
+adas_classes:
+  vehicles: ["car", "truck", "bus", "motorbike", "bicycle", "train"]
+  vulnerable_road_users: ["person"]
+  traffic_control: ["traffic light", "stop sign"]
+
+# Frame is divided into three longitudinal zones (left / ego-lane / right)
+# based on x-center of each detection, used as a coarse proxy for lane
+# relevance without requiring a full lane-detection stack.
+zones:
+  ego_lane_fraction: 0.34      # center band width as fraction of frame width
+
+# Risk / criticality scoring. Box height (px) is used as a monocular proxy
+# for inverse distance (closer objects occupy more vertical pixels), which
+# is standard practice when no stereo/LiDAR depth is available.
+risk_assessment:
+  near_box_height_fraction: 0.45   # box_height / frame_height above this -> NEAR
+  mid_box_height_fraction: 0.22    # above this -> MID, else FAR
+  class_weight:
+    person: 1.0
+    bicycle: 0.85
+    motorbike: 0.85
+    car: 0.6
+    bus: 0.7
+    truck: 0.7
+    train: 0.7
+    traffic light: 0.2
+    stop sign: 0.2
+  zone_weight:
+    ego_lane: 1.0
+    adjacent: 0.55
+    peripheral: 0.25
+  distance_weight:
+    near: 1.0
+    mid: 0.55
+    far: 0.25
+  critical_score_threshold: 0.70   # score >= this -> CRITICAL alert
+
+logging:
+  save_annotated_frames: true
+  output_dir: "results/"
+  csv_log: "results/detections_log.csv"
